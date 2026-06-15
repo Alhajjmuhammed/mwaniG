@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+  background: #e8f4f1;
+  color: #1a2e2e;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tide-line texture: subtle horizontal rules suggesting water lines */
+.tide-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(11, 61, 61, 0.045) 0px,
+    rgba(11, 61, 61, 0.045) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.shell {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh; /* dynamic viewport — accounts for mobile browser chrome */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Risk gauge wave */
+.wave-svg {
+  display: block;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Bottom nav safe-area: respects iPhone home indicator */
+.nav-safe-area {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tide-rise,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0b3d3d;
+  outline-offset: 2px;
+}
